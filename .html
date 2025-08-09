@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fórmula TikTok Shop: Venda Como Nunca Antes</title>
+  <style>
+    :root {
+      --bg: #0d0d0f;
+      --text-light: #e1e1e6;
+      --text-muted: #888a8f;
+      --accent: #00aaff;
+      --accent-dark: #0077aa;
+      --card-bg: #181a1f;
+      --shadow: 0 10px 30px rgba(0, 170, 255, 0.25);
+      --radius: 14px;
+      --font-title: 'Poppins', sans-serif;
+      --font-body: 'Roboto', sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text-light);
+      font-family: var(--font-body);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; transition: color .2s; }
+    a:hover { color: var(--accent-dark); }
+
+    .container { max-width:1100px; margin:0 auto; padding:20px; }
+
+    header{ display:flex; justify-content:space-between; align-items:center; padding:20px 0; border-bottom:1px solid #222; }
+    .logo{ font-family:var(--font-title); font-weight:900; font-size:28px; color:var(--accent); user-select:none; }
+    nav a{ margin-left:22px; font-weight:600; font-size:15px; font-family:var(--font-title); cursor:pointer; }
+
+    main{ margin-top:32px; }
+
+    /* HERO */
+    .hero{ display:grid; grid-template-columns:1fr 420px; gap:36px; align-items:center; border-bottom:1px solid #222; padding-bottom:36px; }
+    .hero h1{ font-family:var(--font-title); font-weight:900; font-size:40px; color:var(--accent); line-height:1.1; margin:0 0 16px; user-select:none; }
+    .hero p.lead{ font-size:20px; color:var(--text-muted); margin:0 0 24px; max-width:520px; font-weight:600; }
+    .btn-primary{ background:var(--accent); border:0; padding:16px 28px; border-radius:12px; font-weight:800; font-size:16px; color:#0d0d0f; cursor:pointer; box-shadow:var(--shadow); }
+    .btn-primary:hover{ background:var(--accent-dark); color:#fff; }
+
+    .ebook-mock{ background:var(--card-bg); border-radius:var(--radius); box-shadow:var(--shadow); padding:22px; display:flex; flex-direction:column; gap:14px; text-align:center; }
+    .ebook-cover{ background:linear-gradient(180deg,var(--accent),var(--accent-dark)); border-radius:12px; height:260px; color:#0d0d0f; font-family:var(--font-title); font-weight:900; font-size:24px; display:flex; flex-direction:column; justify-content:center; padding-left:20px; box-shadow:0 0 20px var(--accent); }
+
+    .price-old{ font-size:18px; font-weight:700; color:#e14c4c; text-decoration:line-through; margin-bottom:6px; }
+    .price-new{ font-size:42px; font-weight:900; color:#00ff94; margin-bottom:8px; }
+    .small{ font-size:13px; color:#8f94a0; }
+
+    /* sections */
+    section.card{ background:var(--card-bg); border-radius:var(--radius); padding:32px 36px; margin:36px 0; box-shadow:var(--shadow); }
+    h2{ font-family:var(--font-title); color:var(--accent); margin:0 0 20px; font-weight:700; }
+
+    /* BENEFÍCIOS INTERATIVOS */
+    #beneficios ul {
+      list-style:none; 
+      padding:0; 
+      margin:0; 
+      max-width:720px; 
+      margin-left:auto; 
+      margin-right:auto;
+    }
+    #beneficios ul li {
+      background:var(--card-bg); 
+      padding:14px 18px; 
+      margin-bottom:14px; 
+      border-radius:12px; 
+      cursor:pointer; 
+      box-shadow: var(--shadow);
+      user-select:none;
+      transition: box-shadow 0.25s ease;
+    }
+    #beneficios ul li:focus,
+    #beneficios ul li:hover {
+      box-shadow: 0 0 22px var(--accent);
+      outline:none;
+    }
+    #beneficios ul li strong {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+    #beneficios ul li .desc {
+      max-height: 0;
+      overflow: hidden;
+      color: #a0c8ff;
+      margin-top: 8px;
+      font-size: 14px;
+      line-height: 1.4;
+      transition: max-height 0.4s ease;
+      user-select:text;
+    }
+    #beneficios ul li.expanded .desc {
+      max-height: 400px;
+    }
+
+    /* BONUS - grid e estilo dos cards */
+    #bonus ul {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+      gap: 24px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+      justify-items: center;
+    }
+    #bonus ul li {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px 20px;
+      width: 100%;
+      max-width: 320px;
+      cursor: pointer;
+      position: relative;
+      user-select:none;
+      transition: box-shadow 0.3s ease, transform 0.3s ease;
+      color: var(--text-light);
+      font-weight: 700;
+      font-size: 18px;
+      line-height: 1.3;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow: hidden;
+      min-height: 110px;
+    }
+    #bonus ul li:hover {
+      box-shadow: 0 0 25px var(--accent);
+      transform: translateY(-6px);
+    }
+    #bonus ul li .desc {
+      font-weight: 400;
+      font-size: 15px;
+      color: #a0c8ff;
+      line-height: 1.4;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+    #bonus ul li.expanded .desc {
+      max-height: 500px; /* o suficiente para todo texto aparecer */
+      margin-top: 12px;
+    }
+    /* Ícone + e - */
+    #bonus ul li::after {
+      content: "+";
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--accent);
+      transition: transform 0.3s ease;
+      user-select:none;
+    }
+    #bonus ul li.expanded::after {
+      content: "−";
+      transform: rotate(0deg);
+      color: #00ff94;
+    }
+
+    /* CRESCIMENTO E FACILIDADE */
+    #crescimento {
+      text-align: center;
+    }
+    #crescimento h2 {
+      margin-bottom: 16px;
+    }
+    #crescimento p {
+      color: var(--text-muted);
+      font-size: 16px;
+      max-width: 720px;
+      margin: 0 auto 24px;
+      line-height: 1.6;
+    }
+    #btnMaisInfo {
+      cursor: pointer;
+      background: var(--accent);
+      border: none;
+      color: #0d0d0f;
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-size: 16px;
+      box-shadow: var(--shadow);
+      transition: background 0.3s ease;
+      user-select:none;
+    }
+    #btnMaisInfo:hover {
+      background: var(--accent-dark);
+      color: #fff;
+    }
+    #maisInfoText {
+      display: none;
+      color: #a0c8ff;
+      max-width: 720px;
+      margin: 16px auto 0;
+      font-size: 15px;
+      line-height: 1.5;
+      user-select: text;
+      text-align: left;
+      white-space: pre-line;
+    }
+
+    footer{ text-align:center; padding:28px 0; color:#6b7280; font-size:14px; }
+
+    .btn-final {
+      display: inline-block;
+      padding: 14px 36px;
+      background: #00ff94;
+      color: #0d0d0f;
+      font-weight: 700;
+      font-size: 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      text-align: center;
+      user-select:none;
+      transition: background 0.3s ease;
+      margin-top: 24px;
+      border: none;
+    }
+    .btn-final:hover {
+      background: #00cc78;
+      color: #fff;
+    }
+    .price-section {
+      text-align: center;
+      margin: 30px 0 12px;
+    }
+    .price-old {
+      font-size: 18px;
+      font-weight: 700;
+      color: #e14c4c;
+      text-decoration: line-through;
+      margin-bottom: 6px;
+    }
+    .price-new {
+      font-size: 36px;
+      font-weight: 900;
+      color: #00ff94;
+      margin-bottom: 8px;
+    }
+    .scarcity-msg {
+      margin-top: 12px;
+      font-weight: 600;
+      font-size: 15px;
+      color: #e14c4c;
+      text-align: center;
+      user-select:none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">TikTok Shop Pro</div>
+      <nav>
+        <a href="#crescimento">Crescimento</a>
+        <a href="#beneficios">Benefícios</a>
+        <a href="#bonus">Bônus</a>
+        <a href="#comprar">Comprar</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero">
+        <div>
+          <h1>Fórmula TikTok Shop: Venda Como Nunca Antes</h1>
+          <p class="lead">Descubra o método comprovado que transforma iniciantes em vendedores consistentes no TikTok Shop. Simples, prático e aplicável — mesmo se você nunca vendeu online.</p>
+          <button class="btn-primary" onclick="alert('Checkout em breve!')">Quero aprender agora</button>
+        </div>
+
+        <aside class="ebook-mock" aria-label="Capa do eBook Fórmula TikTok Shop">
+          <div class="ebook-cover">
+            Fórmula<br>TikTok Shop<br><span style="font-weight:400;font-size:14px;margin-top:8px;display:block;">Método Prático + Checklist</span>
+          </div>
+          <div style="margin-top:12px;">
+            <div class="small">Acesso digital imediato + Bônus</div>
+          </div>
+          <button class="btn-primary" style="width:100%;margin-top:14px;" onclick="document.getElementById('comprar').scrollIntoView({behavior:'smooth'})">VER OFERTA</button>
+        </aside>
+      </section>
+
+      <!-- CRESCIMENTO E FACILIDADE -->
+      <section id="crescimento" class="card" style="text-align:center;">
+        <h2>Por que o TikTok Shop está crescendo tão rápido em 2025?</h2>
+        <p>
+          O TikTok Shop é a revolução do comércio online, com um crescimento explosivo de mais de <strong>150% em 2025</strong>. Milhões de usuários estão comprando diretamente pelo aplicativo — e o melhor: você só precisa do seu celular para começar a vender, sem complicações técnicas.
+        </p>
+        <button id="btnMaisInfo" aria-expanded="false" aria-controls="maisInfoText" aria-label="Mostrar mais informações sobre crescimento do TikTok Shop">
+          Saiba por que é tão fácil vender no TikTok Shop
+        </button>
+        <p id="maisInfoText">
+          • Plataforma integrada para vender sem precisar de site ou estoque<br />
+          • Ferramentas que impulsionam seus vídeos para milhões<br />
+          • Baixo investimento inicial, ideal para quem quer começar devagar<br />
+          • Suporte e comunidade em constante expansão para ajudar você a crescer<br />
+          • Tudo isso direto do seu celular, com poucos cliques e muito resultado
+        </p>
+      </section>
+
+      <!-- BENEFÍCIOS INTERATIVOS -->
+      <section id="beneficios" class="card">
+        <h2>O que você vai dominar</h2>
+        <ul>
+          <li tabindex="0" role="button" aria-expanded="false">
+            <strong>Como montar sua loja vencedora no TikTok Shop</strong>
+            <p class="desc">
+              Você vai aprender passo a passo a configurar sua loja, cadastrar produtos de forma estratégica, definir formas de pagamento e logística para garantir a melhor experiência para o cliente.
+            </p>
+          </li>
+          <li tabindex="0" role="button" aria-expanded="false">
+            <strong>Como encontrar produtos campeões com alta conversão</strong>
+            <p class="desc">
+              Descubra as melhores técnicas para identificar produtos que realmente vendem no TikTok Shop, analisando tendências, concorrência e preferências do público.
+            </p>
+          </li>
+          <li tabindex="0" role="button" aria-expanded="false">
+            <strong>Roteiros e formatos de vídeo que realmente vendem</strong>
+            <p class="desc">
+              Aprenda a criar vídeos curtos e impactantes que chamam a atenção, geram engajamento e direcionam tráfego para sua loja.
+            </p>
+          </li>
+          <li tabindex="0" role="button" aria-expanded="false">
+            <strong>Estratégias práticas para aparecer no feed “For You”</strong>
+            <p class="desc">
+              Domine técnicas específicas para que seus vídeos sejam recomendados pelo algoritmo, aumentando drasticamente sua visibilidade e vendas.
+            </p>
+          </li>
+          <li tabindex="0" role="button" aria-expanded="false">
+            <strong>Automatizar pedidos e oferecer um pós-venda que gera recompra</strong>
+            <p class="desc">
+              Saiba como utilizar ferramentas para facilitar a gestão dos pedidos e criar um atendimento pós-venda eficiente, que fideliza clientes e aumenta lucros.
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- BONUS -->
+      <section id="bonus" class="card">
+        <h2>Bônus incluidos</h2>
+        <ul>
+          <li tabindex="0" role="button" aria-expanded="false">
+            Checklist Completo para organizar sua rotina
+            <p class="desc">
+              Um guia passo a passo que ajuda você a estruturar sua rotina diária para produzir conteúdos e gerenciar vendas sem estresse. Saiba exatamente o que fazer, quando fazer e como manter a consistência.
+            </p>
+          </li>
+          <li tabindex="0" role="button" aria-expanded="false">
+            Modelos de Anúncios que capturam atenção
+            <p class="desc">
+              Scripts e templates testados para você criar anúncios que realmente prendem o interesse do seu público no TikTok. Use-os para economizar tempo e garantir que sua mensagem seja clara e persuasiva.
+            </p>
+          </li>
+          <li tabindex="0" role="button" aria-expanded="false">
+            Atualizações gratuitas do método
+            <p class="desc">
+              Você receberá todas as futuras melhorias e ajustes da fórmula, para manter sua loja sempre atualizada e competitiva. Acompanhe as mudanças do mercado e continue crescendo.
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- GARANTIA -->
+      <section class="card">
+        <h2>Garantia de Satisfação 100%</h2>
+        <p style="color:var(--text-muted); font-size:15px; line-height:1.6; margin:0;">
+          Seu investimento está protegido. Se, aplicando as técnicas apresentadas, dentro de 7 dias você entender que o conteúdo não é para você, devolvemos 100% do seu dinheiro — sem burocracia.
+        </p>
+      </section>
+
+      <!-- COMPRA / PREÇO -->
+      <section id="comprar" class="card" style="text-align:center;">
+        <div class="price-section">
+          <div class="price-old">De: R$147</div>
+          <div class="price-new">Por apenas R$29,90</div>
+          <div class="small" style="margin-top:8px;">Acesso imediato ao eBook + todos os bônus</div>
+        </div>
+
+        <button class="btn-final" onclick="alert('Checkout em breve!')">QUERO COMEÇAR AGORA MESMO</button>
+
+        <p class="scarcity-msg">
+          Aproveite esta oportunidade única — vagas limitadas para garantir qualidade e suporte.
+        </p>
+      </section>
+
+    </main>
+
+    <footer>
+      <small>© 2025 TikTok Shop Pro — Todos os direitos reservados.</small>
+    </footer>
+  </div>
+
+  <script>
+    // Toggle descrição benefícios
+    document.querySelectorAll('#beneficios ul li').forEach(item => {
+      item.addEventListener('click', () => {
+        const expanded = item.getAttribute('aria-expanded') === 'true';
+        item.setAttribute('aria-expanded', !expanded);
+        if (!expanded) {
+          item.classList.add('expanded');
+        } else {
+          item.classList.remove('expanded');
+        }
+      });
+      item.addEventListener('keydown', e => {
+        if(e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          item.click();
+        }
+      });
+    });
+
+    // Toggle descrição bônus
+    document.querySelectorAll('#bonus ul li').forEach(item => {
+      item.addEventListener('click', () => {
+        const expanded = item.getAttribute('aria-expanded') === 'true';
+        item.setAttribute('aria-expanded', !expanded);
+        if (!expanded) {
+          item.classList.add('expanded');
+        } else {
+          item.classList.remove('expanded');
+        }
+      });
+      item.addEventListener('keydown', e => {
+        if(e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          item.click();
+        }
+      });
+    });
+
+    // Botão crescimento toggle info
+    const btnMaisInfo = document.getElementById('btnMaisInfo');
+    const maisInfoText = document.getElementById('maisInfoText');
+    btnMaisInfo.addEventListener('click', () => {
+      const isExpanded = btnMaisInfo.getAttribute('aria-expanded') === 'true';
+      btnMaisInfo.setAttribute('aria-expanded', !isExpanded);
+      if(!isExpanded){
+        maisInfoText.style.display = 'block';
+        btnMaisInfo.textContent = 'Mostrar menos informações';
+      } else {
+        maisInfoText.style.display = 'none';
+        btnMaisInfo.textContent = 'Saiba por que é tão fácil vender no TikTok Shop';
+      }
+    });
+  </script>
+</body>
+</html>
